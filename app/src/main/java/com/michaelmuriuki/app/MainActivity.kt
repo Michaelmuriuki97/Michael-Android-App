@@ -252,7 +252,7 @@ fun MichaelApp() {
 private fun HomePage(fg: Color, secondary: Color, surface: Color, dark: Boolean, onNavigate: (Int) -> Unit, onProject: (Project) -> Unit) {
     Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(if (dark) Charcoal else Color(0xFFF7F7F7)).padding(horizontal = 22.dp, vertical = 34.dp)) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-            AsyncImage(model = "https://michael-muriuki-portfolio.pages.dev/assets/aistudio/1795952125785_35e909a1.jpg", contentDescription = "Michael Muriuki", contentScale = ContentScale.Crop, modifier = Modifier.size(124.dp).clip(CircleShape))
+            AsyncImage(model = "https://michael-muriuki-portfolio.pages.dev/assets/aistudio/1795952125785_35e909a1.jpg", contentDescription = "Portrait of Michael Muriuki", contentScale = ContentScale.Crop, alignment = Alignment.TopCenter, modifier = Modifier.size(176.dp).clip(CircleShape).border(2.dp, BurntOrange, CircleShape))
             Spacer(Modifier.height(14.dp))
             BrandMark(Modifier.size(54.dp), light = dark)
             Spacer(Modifier.height(22.dp))
