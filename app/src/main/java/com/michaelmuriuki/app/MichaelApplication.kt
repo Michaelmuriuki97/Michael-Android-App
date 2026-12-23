@@ -37,7 +37,7 @@ class MichaelApplication : Application(), ImageLoaderFactory {
             "https://michael-muriuki-portfolio.pages.dev/assets/photos/beyond-architecture.webp"
         )
 
-        val loader = imageLoader
+        val loader = newImageLoader()
         imageUrls.forEach { url ->
             val request = ImageRequest.Builder(this)
                 .data(url)
