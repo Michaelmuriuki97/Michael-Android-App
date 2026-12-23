@@ -172,6 +172,13 @@ fun MichaelApp() {
                         Text("MICHAEL MURIUKI", color = fg, fontSize = 14.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp)
                         Text("TECHNOLOGY · AI · PHARMACEUTICAL SCIENCES", color = secondary, fontSize = 9.sp, letterSpacing = .7.sp)
                     }
+                    IconButton(onClick = {
+                        runCatching {
+                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://michael-muriuki-portfolio.pages.dev/")))
+                        }
+                    }) {
+                        Icon(Icons.Default.Language, contentDescription = "Visit official website", tint = fg)
+                    }
                     IconButton(onClick = { dark = !dark }) {
                         Icon(if (dark) Icons.Default.LightMode else Icons.Default.DarkMode, contentDescription = "Toggle theme", tint = fg)
                     }
