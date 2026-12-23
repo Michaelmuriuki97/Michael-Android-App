@@ -279,6 +279,16 @@ private fun HomePage(fg: Color, secondary: Color, surface: Color, dark: Boolean,
     projects.forEach { ProjectCard(it, fg, secondary, surface) { onProject(it) } }
     Spacer(Modifier.height(12.dp))
     OutlinedButton(onClick = { onNavigate(1) }, colors = ButtonDefaults.outlinedButtonColors(contentColor = fg)) { Text("DISCOVER MY JOURNEY") }
+    Spacer(Modifier.height(28.dp))
+    TradingPanel(fg, secondary, surface)
+    Spacer(Modifier.height(26.dp))
+    ServicesPanel(fg, secondary, surface)
+    Spacer(Modifier.height(26.dp))
+    JourneyPanel(fg, secondary, surface)
+    Spacer(Modifier.height(26.dp))
+    StackPanel(fg, secondary, surface)
+    Spacer(Modifier.height(26.dp))
+    BeyondPanel(fg, secondary, surface)
 }
 
 @Composable
@@ -444,4 +454,98 @@ private fun BulletRow(text: String, fg: Color, secondary: Color) {
         Text(text, color = fg, fontSize = 13.sp, modifier = Modifier.weight(1f))
         Icon(Icons.Default.Check, contentDescription = null, tint = secondary, modifier = Modifier.size(15.dp))
     }
+}
+
+
+private data class ServiceInfo(val number: String, val title: String, val description: String)
+private val serviceItems = listOf(
+    ServiceInfo("01", "Website and Application Development", "Building clear, responsive websites and practical digital applications shaped for mobile and desktop screens."),
+    ServiceInfo("02", "AI Powered Applications", "Developing focused AI tools and intelligent software applications with safe server side integration and clear human oversight."),
+    ServiceInfo("03", "Workflow Automation", "Simplifying repetitive digital processes through reliable automated pipelines connecting tools, data and review steps."),
+    ServiceInfo("04", "Database and Backend Development", "Architecting structured relational databases, clean APIs and dependable server side foundations for modern web software."),
+    ServiceInfo("05", "Digital Health Solutions", "Applying pharmaceutical sciences knowledge alongside software engineering to design thoughtful tools that support medication safety and clinical workflows.")
+)
+
+@Composable
+private fun TradingPanel(fg: Color, secondary: Color, surface: Color) {
+    val context = LocalContext.current
+    Eyebrow("TRADING & FINANCIAL MARKETS")
+    Spacer(Modifier.height(8.dp))
+    Heading("Market structure, disciplined risk and continuous learning.", fg)
+    Spacer(Modifier.height(10.dp))
+    SectionCard(surface, fg, secondary, "FOREX & GOLD (XAUUSD)",
+        "Practical engagement with Forex and Gold through technical analysis, Smart Money Concepts, price structure, measured position sizing and structured post-trade review.")
+    Spacer(Modifier.height(10.dp))
+    BodyText("Michael's Trading Journal (PIP MINIMALIST) is a dedicated MT5 platform built to organize trading activity, document trade decisions, monitor performance and support continuous improvement.", secondary)
+    Spacer(Modifier.height(12.dp))
+    TextButton(onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://trading-journal-kappa-six.vercel.app/"))) }) {
+        Text("OPEN TRADING JOURNAL", color = BurntOrange, fontSize = 11.sp)
+    }
+}
+
+@Composable
+private fun ServicesPanel(fg: Color, secondary: Color, surface: Color) {
+    Eyebrow("WHAT I DO")
+    Spacer(Modifier.height(8.dp))
+    Heading("Building practical digital solutions.", fg)
+    Spacer(Modifier.height(10.dp))
+    BodyText("Building practical digital solutions through technology and intelligent problem solving.", secondary)
+    Spacer(Modifier.height(12.dp))
+    serviceItems.forEach { item ->
+        Column(Modifier.fillMaxWidth().padding(bottom = 9.dp).clip(RoundedCornerShape(14.dp)).background(surface).padding(15.dp)) {
+            Text(item.number, color = BurntOrange, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.4.sp)
+            Spacer(Modifier.height(5.dp))
+            Text(item.title, color = fg, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.height(6.dp))
+            BodyText(item.description, secondary)
+        }
+    }
+}
+
+@Composable
+private fun JourneyPanel(fg: Color, secondary: Color, surface: Color) {
+    Eyebrow("MY JOURNEY")
+    Spacer(Modifier.height(8.dp))
+    Heading("An evolving trajectory from clinical sciences to intelligent systems.", fg)
+    Spacer(Modifier.height(12.dp))
+    milestones.forEach { MilestoneCard(it, fg, secondary, surface) }
+}
+
+@Composable
+private fun StackPanel(fg: Color, secondary: Color, surface: Color) {
+    Eyebrow("TECHNOLOGY STACK")
+    Spacer(Modifier.height(8.dp))
+    Heading("Core languages, frameworks and platforms.", fg)
+    Spacer(Modifier.height(12.dp))
+    val stack = listOf(
+        "Frontend" to "HTML5 · CSS3 · JavaScript · TypeScript · React · Next.js",
+        "Backend & Data" to "Python · FastAPI · PostgreSQL",
+        "Systems & AI" to "LLM Integrations · AI Tooling · Workflow Automation",
+        "Delivery" to "GitHub · Vercel"
+    )
+    stack.forEach { (category, tools) ->
+        Column(Modifier.fillMaxWidth().padding(bottom = 9.dp).clip(RoundedCornerShape(13.dp)).background(surface).padding(15.dp)) {
+            Text(category.uppercase(), color = BurntOrange, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
+            Spacer(Modifier.height(6.dp))
+            Text(tools, color = fg, fontSize = 13.sp, lineHeight = 20.sp)
+        }
+    }
+}
+
+@Composable
+private fun BeyondPanel(fg: Color, secondary: Color, surface: Color) {
+    Eyebrow("BEYOND THE CODE")
+    Spacer(Modifier.height(8.dp))
+    Heading("Intellectual curiosity, creative craft and continuous inquiry.", fg)
+    Spacer(Modifier.height(10.dp))
+    BodyText("Thoughtful software shares the quiet permanence of good architecture.", secondary)
+    Spacer(Modifier.height(12.dp))
+    SectionCard(surface, fg, secondary, "FIRST-PRINCIPLES CURIOSITY",
+        "Asking deeper questions across disciplines, whether studying drug-drug interactions in older adults or designing clean system boundaries.")
+    Spacer(Modifier.height(9.dp))
+    SectionCard(surface, fg, secondary, "SPATIAL & VISUAL CRAFT",
+        "Studying architectural proportion, lighting and tactile interfaces to make complex digital tools calm and intuitive.")
+    Spacer(Modifier.height(9.dp))
+    SectionCard(surface, fg, secondary, "LIFELONG SYNTHESIS",
+        "Treating every project as a disciplined practice that combines scientific rigor, creative exploration and steady iteration.")
 }
