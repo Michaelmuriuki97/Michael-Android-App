@@ -25,6 +25,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.layout.ContentScale
+import coil.compose.AsyncImage
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -167,8 +169,8 @@ fun MichaelApp() {
                     BrandMark(Modifier.size(34.dp), light = dark)
                     Spacer(Modifier.width(11.dp))
                     Column(Modifier.weight(1f)) {
-                        Text("MICHAEL MURIUKI", color = fg, fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.sp)
-                        Text("TECHNOLOGY · AI · PHARMACEUTICAL SCIENCES", color = secondary, fontSize = 8.sp, letterSpacing = 1.sp)
+                        Text("MICHAEL MURIUKI", color = fg, fontSize = 14.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp)
+                        Text("TECHNOLOGY · AI · PHARMACEUTICAL SCIENCES", color = secondary, fontSize = 9.sp, letterSpacing = .7.sp)
                     }
                     IconButton(onClick = { dark = !dark }) {
                         Icon(if (dark) Icons.Default.LightMode else Icons.Default.DarkMode, contentDescription = "Toggle theme", tint = fg)
@@ -183,7 +185,7 @@ fun MichaelApp() {
                             selected = selected == index,
                             onClick = { selected = index },
                             icon = { Icon(icons[index], contentDescription = label) },
-                            label = { Text(label, fontSize = 10.sp) },
+                            label = { Text(label, fontSize = 11.sp) },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = White, selectedTextColor = fg,
                                 indicatorColor = BurntOrange, unselectedIconColor = secondary, unselectedTextColor = secondary
@@ -243,17 +245,19 @@ fun MichaelApp() {
 private fun HomePage(fg: Color, secondary: Color, surface: Color, dark: Boolean, onNavigate: (Int) -> Unit, onProject: (Project) -> Unit) {
     Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(if (dark) Charcoal else Color(0xFFF7F7F7)).padding(horizontal = 22.dp, vertical = 34.dp)) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-            BrandMark(Modifier.size(82.dp), light = dark)
+            AsyncImage(model = "https://michael-muriuki-portfolio.pages.dev/assets/aistudio/1795952125785_35e909a1.jpg", contentDescription = "Michael Muriuki", contentScale = ContentScale.Crop, modifier = Modifier.size(124.dp).clip(CircleShape))
+            Spacer(Modifier.height(14.dp))
+            BrandMark(Modifier.size(54.dp), light = dark)
             Spacer(Modifier.height(22.dp))
             Eyebrow("PERSONAL PORTFOLIO", center = true)
             Spacer(Modifier.height(12.dp))
-            Text("MICHAEL MURIUKI", color = fg, fontSize = 27.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 2.sp, textAlign = TextAlign.Center, lineHeight = 33.sp)
+            Text("MICHAEL MURIUKI", color = fg, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 2.sp, textAlign = TextAlign.Center, lineHeight = 33.sp)
             Spacer(Modifier.height(12.dp))
-            Text("TECHNOLOGY, AI & PHARMACEUTICAL SCIENCES", color = secondary, fontSize = 10.sp, letterSpacing = 1.2.sp, textAlign = TextAlign.Center, lineHeight = 17.sp)
+            Text("TECHNOLOGY, AI & PHARMACEUTICAL SCIENCES", color = secondary, fontSize = 12.sp, letterSpacing = .8.sp, textAlign = TextAlign.Center, lineHeight = 17.sp)
             Spacer(Modifier.height(20.dp))
             Box(Modifier.width(44.dp).height(1.dp).background(secondary.copy(alpha = .5f)))
             Spacer(Modifier.height(18.dp))
-            Text("Building Ideas. Engineering Possibilities. Creating Impact.", color = fg, fontFamily = FontFamily.Serif, fontSize = 19.sp, textAlign = TextAlign.Center, lineHeight = 27.sp)
+            Text("Building Ideas. Engineering Possibilities. Creating Impact.", color = fg, fontFamily = FontFamily.Serif, fontSize = 21.sp, textAlign = TextAlign.Center, lineHeight = 29.sp)
             Spacer(Modifier.height(24.dp))
             Button(onClick = { onNavigate(2) }, colors = ButtonDefaults.buttonColors(containerColor = BurntOrange), shape = RoundedCornerShape(12.dp)) {
                 Text("EXPLORE MY WORK", color = White, letterSpacing = 1.sp, fontSize = 11.sp)
@@ -358,23 +362,33 @@ private fun ContactPage(fg: Color, secondary: Color, surface: Color, onOpen: (St
 
 @Composable
 private fun ProjectCard(project: Project, fg: Color, secondary: Color, surface: Color, onClick: () -> Unit) {
-    Column(Modifier.fillMaxWidth().padding(bottom = 14.dp).clip(RoundedCornerShape(18.dp)).background(Color(0xFF0D0D0F)).clickable(onClick = onClick).padding(18.dp)) {
+    val imageUrl = when (project.number) {
+        "01" -> "https://michael-muriuki-portfolio.pages.dev/assets/photos/trading-workstation.jpg"
+        "02" -> "https://michael-muriuki-portfolio.pages.dev/assets/photos/pharma-research-lab.jpg"
+        "03" -> "https://michael-muriuki-portfolio.pages.dev/assets/photos/software-workspace.jpg"
+        else -> "https://michael-muriuki-portfolio.pages.dev/assets/photos/beyond-architecture.webp"
+    }
+    Column(Modifier.fillMaxWidth().padding(bottom = 16.dp).clip(RoundedCornerShape(18.dp)).background(Color(0xFF0D0D0F)).clickable(onClick = onClick)) {
+        AsyncImage(model = imageUrl, contentDescription = project.title, contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxWidth().height(174.dp))
+        Column(Modifier.fillMaxWidth().padding(19.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(project.number, color = Color(0xFFF07832), fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp)
             Spacer(Modifier.width(10.dp))
-            Text(project.domain, color = Color(0xFFA3A3A3), fontSize = 10.sp, lineHeight = 15.sp)
+            Text(project.domain, color = Color(0xFFA3A3A3), fontSize = 12.sp, lineHeight = 17.sp)
         }
         Spacer(Modifier.height(12.dp))
-        Text(project.title, color = White, fontSize = 21.sp, fontWeight = FontWeight.Bold, lineHeight = 26.sp)
+        Text(project.title, color = White, fontSize = 23.sp, fontWeight = FontWeight.Bold, lineHeight = 29.sp)
         Spacer(Modifier.height(8.dp))
-        Text(project.tagline, color = Color(0xFFA3A3A3), fontSize = 13.sp, lineHeight = 20.sp)
+        Text(project.tagline, color = Color(0xFFA3A3A3), fontSize = 15.sp, lineHeight = 23.sp)
         Spacer(Modifier.height(15.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("VIEW PROJECT DETAILS", color = White, fontSize = 10.sp, letterSpacing = 1.sp, fontWeight = FontWeight.SemiBold)
+            Text("VIEW PROJECT DETAILS", color = White, fontSize = 12.sp, letterSpacing = .8.sp, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.weight(1f))
             Box(Modifier.size(38.dp).clip(CircleShape).background(White), contentAlignment = Alignment.Center) {
                 Icon(Icons.Default.ArrowOutward, contentDescription = null, tint = Black, modifier = Modifier.size(18.dp))
             }
+        }
         }
     }
 }
@@ -387,9 +401,9 @@ private fun MilestoneCard(item: Milestone, fg: Color, secondary: Color, surface:
         Column(Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).background(surface).padding(16.dp)) {
             Eyebrow(item.phase)
             Spacer(Modifier.height(5.dp))
-            Text(item.discipline, color = BurntOrange, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+            Text(item.discipline, color = BurntOrange, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.height(7.dp))
-            Text(item.title, color = fg, fontSize = 17.sp, fontWeight = FontWeight.Bold, lineHeight = 22.sp)
+            Text(item.title, color = fg, fontSize = 19.sp, fontWeight = FontWeight.Bold, lineHeight = 25.sp)
             Spacer(Modifier.height(7.dp))
             BodyText(item.summary, secondary)
         }
@@ -411,7 +425,7 @@ private fun ContactRow(label: String, value: String, fg: Color, secondary: Color
         Column(Modifier.weight(1f)) {
             Eyebrow(label)
             Spacer(Modifier.height(5.dp))
-            Text(value, color = fg, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+            Text(value, color = fg, fontSize = 16.sp, fontWeight = FontWeight.Medium)
         }
         Icon(Icons.Default.ArrowOutward, contentDescription = "Open $label", tint = BurntOrange)
     }
@@ -432,18 +446,18 @@ private fun PageHeader(eyebrow: String, title: String, fg: Color, secondary: Col
 
 @Composable
 private fun Eyebrow(text: String, center: Boolean = false) {
-    Text(text.uppercase(), color = BurntOrange, fontSize = 10.sp, fontWeight = FontWeight.SemiBold,
-        letterSpacing = 1.5.sp, textAlign = if (center) TextAlign.Center else TextAlign.Start)
+    Text(text.uppercase(), color = BurntOrange, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
+        letterSpacing = 1.2.sp, textAlign = if (center) TextAlign.Center else TextAlign.Start)
 }
 
 @Composable
 private fun Heading(text: String, color: Color) {
-    Text(text, color = color, fontSize = 25.sp, fontWeight = FontWeight.Bold, lineHeight = 31.sp, fontFamily = FontFamily.SansSerif)
+    Text(text, color = color, fontSize = 28.sp, fontWeight = FontWeight.Bold, lineHeight = 35.sp, fontFamily = FontFamily.SansSerif)
 }
 
 @Composable
 private fun BodyText(text: String, color: Color) {
-    Text(text, color = color, fontSize = 14.sp, lineHeight = 22.sp)
+    Text(text, color = color, fontSize = 16.sp, lineHeight = 25.sp)
 }
 
 @Composable
@@ -451,7 +465,7 @@ private fun BulletRow(text: String, fg: Color, secondary: Color) {
     Row(Modifier.fillMaxWidth().padding(vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(6.dp).clip(CircleShape).background(BurntOrange))
         Spacer(Modifier.width(12.dp))
-        Text(text, color = fg, fontSize = 13.sp, modifier = Modifier.weight(1f))
+        Text(text, color = fg, fontSize = 15.sp, modifier = Modifier.weight(1f))
         Icon(Icons.Default.Check, contentDescription = null, tint = secondary, modifier = Modifier.size(15.dp))
     }
 }
@@ -495,7 +509,7 @@ private fun ServicesPanel(fg: Color, secondary: Color, surface: Color) {
         Column(Modifier.fillMaxWidth().padding(bottom = 9.dp).clip(RoundedCornerShape(14.dp)).background(surface).padding(15.dp)) {
             Text(item.number, color = BurntOrange, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.4.sp)
             Spacer(Modifier.height(5.dp))
-            Text(item.title, color = fg, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+            Text(item.title, color = fg, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.height(6.dp))
             BodyText(item.description, secondary)
         }
